@@ -22,6 +22,7 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "aseprite"
+      "cloudflare-warp"
       # "steam"
       # "steam-unwrapped"
     ];
