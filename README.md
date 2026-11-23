@@ -56,3 +56,10 @@ sudo nixos-install
 1. これ外部でこのzshとかそこら辺の設定を使いたいなあ
 設定部分との分離が必要になりそう めんどそう
 1. うまーく構造で管理かな
+
+## よく使うコマンド
+
+1.  sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations old
+2.  sudo /run/current-system/bin/switch-to-configuration boot
+3.  sudo --preserve-env=SSH_AUTH_SOCK nixos-rebuild switch
+4.  sudo nix-collect-garbage -d
