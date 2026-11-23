@@ -5,6 +5,8 @@
   ...
 }:
 let
+  warpDevice = "sys-subsystem-net-devices-CloudflareWARP.device";
+
   dispatcher =
     if builtins.pathExists /etc/nixos/private_dispatcher.nix then
       import /etc/nixos/private_dispatcher.nix
@@ -58,10 +60,12 @@ in
     };
   };
   systemd.services.useDNSonCloudflareWARP = {
-    enable = true;
-    wantedBy = [ "sys-device-virtual-net-CloudflareWARP.device" ];
+    enable = config.services.resolved.enable;
+    wantedBy = [ warpDevice ];
+    bindsTo = [ warpDevice ];
+    requires = [ "systemd-resolved.service" ];
     after = [
-      "sys-devices-virtual-net-CloudflareWARP.device"
+      warpDevice
       "systemd-resolved.service"
     ];
     serviceConfig = {
