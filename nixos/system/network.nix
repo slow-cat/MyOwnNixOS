@@ -1,4 +1,9 @@
-{ config, host, ... }:
+{
+  config,
+  host,
+  pkgs,
+  ...
+}:
 let
   dispatcher =
     if builtins.pathExists /etc/nixos/private_dispatcher.nix then
@@ -51,5 +56,25 @@ in
         MACAddressPolicy = "random";
       };
     };
+  };
+  systemd.services.useDNSonCloudflareWARP = {
+    enable = true;
+    wantedBy = [ "sys-device-virtual-net-CloudflareWARP.device" ];
+    after = [
+      "sys-devices-virtual-net-CloudflareWARP.device"
+      "systemd-resolved.service"
+    ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = [
+        "${pkgs.systemd}/bin/resolvectl dns CloudflareWARP 127.0.2.2 127.0.2.3"
+        "${pkgs.systemd}/bin/resolvectl domain CloudflareWARP ~."
+      ];
+    };
+  };
+  services.cloudflare-warp = {
+    enable = true;
+    openFirewall = true;
   };
 }
