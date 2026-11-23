@@ -16,4 +16,9 @@
   ]
   # ++ [ ./modules/steam.nix ]
   ;
+  services.udev.extraHwdb = ''
+    # USB HID: Keyboard Caps Lock (usage page 0x07, usage 0x39).
+    evdev:input:b0003v04F3p0C5B*
+      KEYBOARD_KEY_70039=leftctrl
+  '';
 }

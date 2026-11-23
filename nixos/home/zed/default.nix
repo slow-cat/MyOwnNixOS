@@ -1,6 +1,7 @@
 { lib, pkgs, ... }:
 
 let
+  ssh = if builtins.pathExists /etc/nixos/zed_ssh.nix then import /etc/nixos/zed_ssh.nix else { };
   helixTypos = import ../helix/languages/typos.nix { inherit pkgs; };
   helixVale = import ../helix/languages/vale.nix { inherit pkgs; };
   languageConfiguration = import ./languages { inherit lib pkgs; };
@@ -31,6 +32,7 @@ in
     ++ helixVale.packages;
 
     userSettings = import ./settings.nix { inherit pkgs; } // {
+      ssh_connections = ssh.userSettings.ssh_connections;
       languages = languageConfiguration.languages;
       lsp = commonLanguageServers // languageConfiguration.lsp;
     };
