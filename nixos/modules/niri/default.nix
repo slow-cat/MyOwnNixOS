@@ -22,6 +22,7 @@ let
     qr = qr.kdl;
     ocr = ocr.kdl;
     cursor = import ./kdl/cursor.nix { inherit config; };
+    env = builtins.readFile ./kdl/environment.kdl;
   };
   fragmentFiles = {
     layout = pkgs.writeText "config_layout.kdl" fragments.layout;
@@ -33,6 +34,7 @@ let
     qr = pkgs.writeText "config_qr.kdl" fragments.qr;
     ocr = pkgs.writeText "config_ocr.kdl" fragments.ocr;
     cursor = pkgs.writeText "config_cursor.kdl" fragments.cursor;
+    env = pkgs.writeText "environment.kdl" fragments.env;
   };
 
   uncheckedNiriConfig = pkgs.writeText "niri-config.kdl" ''
@@ -47,6 +49,7 @@ let
     include "${fragmentFiles.qr}"
     include "${fragmentFiles.ocr}"
     include "${fragmentFiles.cursor}"
+    include "${fragmentFiles.env}"
   '';
 
   validatedNiriConfig =
