@@ -78,7 +78,7 @@ in
     };
   };
   services.cloudflare-warp = {
-    enable = true;
+    enable = false;
     openFirewall = true;
   };
 }
