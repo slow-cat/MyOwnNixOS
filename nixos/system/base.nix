@@ -23,8 +23,8 @@
     builtins.elem (lib.getName pkg) [
       "aseprite"
       "cloudflare-warp"
-      # "steam"
-      # "steam-unwrapped"
+      "steam"
+      "steam-unwrapped"
     ];
 
   system.stateVersion = "26.05";
