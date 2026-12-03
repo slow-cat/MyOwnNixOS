@@ -9,6 +9,7 @@
       "video"
       "render"
       "audio"
+      "dialout"
     ];
     initialPassword = "moamoa";
     shell = pkgs.zsh;
