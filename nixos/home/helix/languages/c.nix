@@ -6,10 +6,10 @@
     pkgs.lld
     pkgs.lldb
   ];
-  language-server.clangd = {
-    command = "${pkgs.clang-tools}/bin/clangd";
-    args = [ "--compile-commands-dir=./builddir" ];
-  };
+  # language-server.clangd = {
+  # command = "${pkgs.clang-tools}/bin/clangd";
+  # args = [ "--compile-commands-dir=./builddir" ];
+  # };
   language = {
     name = "c";
     language-servers = [
