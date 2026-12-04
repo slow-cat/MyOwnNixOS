@@ -20,4 +20,5 @@
     evdev:input:b0003v04F3p0C5B*
       KEYBOARD_KEY_70039=leftctrl
   '';
+  fileSystems."/".options = [ "compress=zstd:3" "noatime" ];
 }

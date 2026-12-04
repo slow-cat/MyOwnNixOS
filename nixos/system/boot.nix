@@ -1,11 +1,16 @@
 {
+  config,
   host,
+  lib,
   pkgs,
   ...
 }:
 {
   boot = {
     kernelPackages = pkgs.linuxPackages_latest;
+    extraModulePackages = lib.optionals (!host.isQemu) [
+      (config.boot.kernelPackages.callPackage ./surface-laptop-go-registry.nix { })
+    ];
     kernelParams = if host.isQemu then [ "console=ttyS0,115200n8" ] else [ ];
     loader =
       if host.isQemu then
