@@ -14,7 +14,7 @@
 }
 
 :root:not([chromehidden~="toolbar"])
-  #navigator-toolbox:not(:hover):not(:focus-within):not(
+  #navigator-toolbox:not(:hover, [cascade-tab-dragging]):not(:focus-within):not(
     :has(#urlbar:is([focused], [open]))
   ):not([customizing]) {
   min-height: 0 !important;
@@ -29,7 +29,7 @@
 }
 
 :root:not([chromehidden~="toolbar"])
-  #navigator-toolbox:not(:hover):not(:focus-within):not(
+  #navigator-toolbox:not(:hover, [cascade-tab-dragging]):not(:focus-within):not(
     :has(#urlbar:is([focused], [open]))
   ):not([customizing])
   :is(
@@ -56,7 +56,7 @@
 }
 
 :root:not([chromehidden~="toolbar"])
-  #navigator-toolbox:not(:hover):not(:focus-within):not(
+  #navigator-toolbox:not(:hover, [cascade-tab-dragging]):not(:focus-within):not(
     :has(#urlbar:is([focused], [open]))
   ):not([customizing])
   :is(
@@ -83,6 +83,7 @@
 :root:not([chromehidden~="toolbar"])
   #navigator-toolbox:is(
     :hover,
+    [cascade-tab-dragging],
     :focus-within,
     :has(#urlbar:is([focused], [open])),
     [customizing]
@@ -97,7 +98,7 @@
 }
 
 :root:not([chromehidden~="toolbar"])
-  #navigator-toolbox:is(:hover, :focus-within, [customizing]) {
+  #navigator-toolbox:is(:hover, [cascade-tab-dragging], :focus-within, [customizing]) {
   grid-template-columns: minmax(0, var(--uc-urlbar-min-width)) minmax(0, 1fr);
 }
 
@@ -109,6 +110,7 @@
 :root:not([chromehidden~="toolbar"])
   #navigator-toolbox:is(
     :hover,
+    [cascade-tab-dragging],
     :focus-within,
     :has(#urlbar:is([focused], [open])),
     [customizing]
@@ -125,6 +127,7 @@
 :root:not([chromehidden~="toolbar"])
   #navigator-toolbox:is(
     :hover,
+    [cascade-tab-dragging],
     :focus-within,
     :has(#urlbar:is([focused], [open])),
     [customizing]
@@ -141,6 +144,7 @@
 :root:not([chromehidden~="toolbar"])
   #navigator-toolbox:is(
     :hover,
+    [cascade-tab-dragging],
     :focus-within,
     :has(#urlbar:is([focused], [open])),
     [customizing]

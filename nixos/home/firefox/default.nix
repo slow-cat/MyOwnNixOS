@@ -17,9 +17,10 @@ let
   };
   profile = import ./profile.nix { inherit stylixHex; };
   searchConfig = import ./search.nix { inherit pkgs; };
-  hoverMenusAutoconfig = pkgs.writeText "hover-menus.js" (
-    builtins.readFile ./autoconfig/hover-menus.js
-  );
+  autoconfigFiles = map (path: pkgs.writeText (baseNameOf path) (builtins.readFile path)) [
+    ./autoconfig/hover-menus.js
+    ./autoconfig/tab-drag.js
+  ];
   declarativeExtensions = import (builtins.fetchTarball {
     url = "https://github.com/firefox-extensions-declarative/firefox-extensions-declarative/archive/32bfd276c65167d39ba88dca7ad93eba2ccb47bd.tar.gz";
     sha256 = "0v0v5y9dbmwglriiw3wg4l7lp5d41ij0abmp7m13ig8xs0mlj6qc";
@@ -48,7 +49,7 @@ in
     enable = true;
     package = pkgs.firefox-devedition.override {
       cfg.speechSynthesisSupport = false;
-      extraPrefsFiles = [ hoverMenusAutoconfig ];
+      extraPrefsFiles = autoconfigFiles;
     };
     languagePacks = [
       "en-US"
