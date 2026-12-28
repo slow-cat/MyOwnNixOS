@@ -78,5 +78,5 @@ in
     };
   };
 
-  home.sessionVariables.MOZ_ENABLE_WAYLAND = "0";
+  home.sessionVariables.MOZ_ENABLE_WAYLAND = "1";
 }
