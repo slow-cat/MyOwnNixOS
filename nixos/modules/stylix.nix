@@ -3,7 +3,7 @@
 let
   stylix = fetchGit {
     url = "https://github.com/nix-community/stylix.git";
-    ref = "release-26.05";
+    ref = "release-26.11";
   };
 in
 {

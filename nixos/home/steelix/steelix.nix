@@ -4,14 +4,15 @@
   syntaxRuntime ? pkgs.helix.runtime,
 }:
 let
+  source = (steelix.unwrapped or steelix).src;
   runtime = pkgs.runCommand "steelix-runtime" { } ''
     mkdir -p "$out/themes"
     ln -s ${syntaxRuntime}/queries "$out/queries"
     ln -s ${syntaxRuntime}/grammars "$out/grammars"
-    for theme in ${steelix.src}/runtime/themes/*.toml; do
+    for theme in ${source}/runtime/themes/*.toml; do
       ln -s "$theme" "$out/themes/$(basename "$theme")"
     done
-    for entry in ${steelix.src}/runtime/*; do
+    for entry in ${source}/runtime/*; do
       name="$(basename "$entry")"
       case "$name" in
         grammars|queries|themes) ;;

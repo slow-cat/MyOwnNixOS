@@ -3,6 +3,7 @@
 {
   programs.fzf = {
     enable = true;
+    historyWidget.zsh.command = "";
     defaultOptions = [
       "--color=base16"
       "--height=50%"

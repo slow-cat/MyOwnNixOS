@@ -3,7 +3,7 @@
 let
   home-manager = fetchGit {
     url = "https://github.com/nix-community/home-manager.git";
-    ref = "release-26.05";
+    ref = "release-26.11";
   };
 in
 {
@@ -42,6 +42,7 @@ in
       ./zsh
       ./nwg-drawwer.nix
       ./chawan
+      ./lechat.nix
     ];
     home.stateVersion = "26.05";
   };

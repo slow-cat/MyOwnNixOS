@@ -12,7 +12,9 @@
     ./modules/niri
     ./modules/vale.nix
     ./modules/latex.nix
+    ./modules/kdeconnect.nix
     ./home/home.nix
+    ./modules/moonlight.nix
   ]
   ++ [ ./modules/steam.nix ];
   services.udev.extraHwdb = ''
@@ -20,5 +22,8 @@
     evdev:input:b0003v04F3p0C5B*
       KEYBOARD_KEY_70039=leftctrl
   '';
-  fileSystems."/".options = [ "compress=zstd:3" "noatime" ];
+  fileSystems."/".options = [
+    "compress=zstd:3"
+    "noatime"
+  ];
 }
