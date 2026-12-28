@@ -81,4 +81,11 @@ in
     enable = false;
     openFirewall = true;
   };
+  environment.systemPackages = with pkgs;[
+    iptables
+    nftables
+    dig
+    tcpdump
+    ethtool
+  ];
 }
